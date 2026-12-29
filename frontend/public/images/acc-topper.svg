@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#F5EDE4"/>
+  <circle cx="200" cy="190" r="132" fill="#FFFFFF" opacity="0.55"/>
+  <g transform="translate(200,190)"><path d="M0,30 L0,120" stroke="#8B6240" stroke-width="6" stroke-linecap="round"/><path d="M0,32 C-68,-12 -74,-78 -30,-78 C-10,-78 0,-60 0,-52 C0,-60 10,-78 30,-78 C74,-78 68,-12 0,32Z" fill="#DEC3A4" stroke="#8B6240" stroke-width="3.5"/></g>
+  <text x="200" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#213B2E" opacity="0.85">Топпер</text>
+</svg>

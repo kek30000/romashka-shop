@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#EDF5F1"/>
+  <circle cx="200" cy="190" r="132" fill="#FFFFFF" opacity="0.55"/>
+  <g transform="translate(200,190)"><path d="M0,-82 C52,-18 64,28 64,46 C64,82 35,108 0,108 C-35,108 -64,82 -64,46 C-64,28 -52,-18 0,-82Z" fill="#B9D3C4" stroke="#2D4F3E" stroke-width="3.5"/><path d="M-22,42 C-22,68 -6,82 14,82" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round"/></g>
+  <text x="200" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#213B2E" opacity="0.85">Chrysal</text>
+</svg>

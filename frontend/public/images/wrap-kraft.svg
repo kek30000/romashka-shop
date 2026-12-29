@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#F3ECE0"/>
+  <circle cx="200" cy="190" r="132" fill="#FFFFFF" opacity="0.55"/>
+  <g transform="translate(200,190)"><polygon points="-72,-68 72,-68 42,95 -42,95" fill="#D7BEA1" stroke="#A37B54" stroke-width="3"/><polygon points="-72,-68 0,10 72,-68" fill="#FFF" opacity="0.55"/><rect x="-54" y="14" width="108" height="18" rx="9" fill="#A37B54"/><circle cx="0" cy="23" r="14" fill="#FFF" stroke="#A37B54" stroke-width="4"/></g>
+  <text x="200" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#213B2E" opacity="0.85">Крафт + лента</text>
+</svg>

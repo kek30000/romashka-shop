@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#FCEFF3"/>
+  <circle cx="200" cy="190" r="132" fill="#FFFFFF" opacity="0.55"/>
+  <g transform="translate(200,190)"><path d="M0,25 L0,130" stroke="#3F6B54" stroke-width="7" stroke-linecap="round"/><path d="M0,120 C-45,95 -45,55 -18,45 C-24,75 -14,102 0,120Z" fill="#5C8A70"/><path d="M-42,-15 C-42,-65 -15,-78 0,-42 C15,-78 42,-65 42,-15 C42,24 22,42 0,42 C-22,42 -42,24 -42,-15Z" fill="#F6C2D4"/><path d="M-24,-22 C-18,-72 18,-72 24,-22 C24,20 14,42 0,42 C-14,42 -24,20 -24,-22Z" fill="#D97B9A" opacity="0.75"/></g>
+  <text x="200" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#213B2E" opacity="0.85">Тюльпан</text>
+</svg>

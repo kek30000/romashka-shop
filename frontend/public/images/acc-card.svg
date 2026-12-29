@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#FDF8EC"/>
+  <circle cx="200" cy="190" r="132" fill="#FFFFFF" opacity="0.55"/>
+  <g transform="translate(200,190)"><rect x="-78" y="-58" width="156" height="116" rx="14" fill="#FFFFFF" stroke="#C89832" stroke-width="3"/><path d="M-76,-54 L0,10 L76,-54" fill="none" stroke="#C89832" stroke-width="2.5"/><circle cx="0" cy="10" r="16" fill="#C89832"/><circle cx="0" cy="10" r="6" fill="#FFF"/></g>
+  <text x="200" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#213B2E" opacity="0.85">Открытка</text>
+</svg>

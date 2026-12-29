@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#EEF4FA"/>
+  <circle cx="200" cy="190" r="132" fill="#FFFFFF" opacity="0.55"/>
+  <g transform="translate(200,185)"><path d="M0,45 L0,130" stroke="#3F6B54" stroke-width="7" stroke-linecap="round"/><circle cx="0" cy="-15" r="62" fill="#BDD6EE" opacity="0.65"/><circle cx="-32" cy="-28" r="20" fill="#5E8AB4" opacity="0.65" stroke="#FFF" stroke-width="2"/><circle cx="0" cy="-42" r="20" fill="#5E8AB4" opacity="0.65" stroke="#FFF" stroke-width="2"/><circle cx="32" cy="-26" r="20" fill="#5E8AB4" opacity="0.65" stroke="#FFF" stroke-width="2"/><circle cx="-38" cy="6" r="20" fill="#5E8AB4" opacity="0.65" stroke="#FFF" stroke-width="2"/><circle cx="0" cy="-4" r="20" fill="#5E8AB4" opacity="0.65" stroke="#FFF" stroke-width="2"/><circle cx="36" cy="8" r="20" fill="#5E8AB4" opacity="0.65" stroke="#FFF" stroke-width="2"/><circle cx="-18" cy="26" r="20" fill="#5E8AB4" opacity="0.65" stroke="#FFF" stroke-width="2"/><circle cx="18" cy="26" r="20" fill="#5E8AB4" opacity="0.65" stroke="#FFF" stroke-width="2"/></g>
+  <text x="200" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#213B2E" opacity="0.85">Гортензия</text>
+</svg>
