@@ -39,6 +39,8 @@ def build_engine(database_url: str | None = None, *, use_null_pool: bool | None 
             kwargs["poolclass"] = StaticPool
     else:
         kwargs["pool_pre_ping"] = True
+        # Disable client-side prepared statements for Supabase/PgBouncer transaction pooler compatibility
+        connect_args["prepare_threshold"] = None
         if null_pool:
             kwargs["poolclass"] = NullPool
 

@@ -14,11 +14,22 @@ from backend.app.routers import auth_account, catalog_orders, staff
 from backend.app.seed import init_db_and_seed
 
 
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
+_db_bootstrapped = False
+
+
+def _ensure_bootstrapped() -> None:
+    global _db_bootstrapped
+    if _db_bootstrapped:
+        return
     settings = get_settings()
     if settings.auto_init_db:
         init_db_and_seed()
+    _db_bootstrapped = True
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    _ensure_bootstrapped()
     yield
 
 
@@ -39,6 +50,11 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @application.middleware("http")
+    async def ensure_db_ready(request: Request, call_next):
+        _ensure_bootstrapped()
+        return await call_next(request)
 
     @application.exception_handler(HTTPException)
     async def http_exception_handler(_request: Request, exc: HTTPException):
