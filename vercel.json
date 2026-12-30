@@ -54,9 +54,16 @@
       }
     },
     {
-      "source": "/(.*)",
+      "source": "/(assets/.*|images/.*|robots\\.txt|favicon\\.svg)",
       "destination": {
         "service": "frontend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend",
+        "path": "/index.html"
       }
     }
   ]
