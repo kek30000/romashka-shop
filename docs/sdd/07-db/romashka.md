@@ -1,12 +1,16 @@
-# 07. Описание схемы БД — `romashka` (`PostgreSQL`)
+# `romashka`
+
+> **Правило разбиения:** общая страница БД хранится отдельным файлом `07-db/romashka.md`. Описание **каждой таблицы** вынесено в собственный документ `07-db/1.X-romashka.<table_name>.md` по шаблону `07-db-table.md`.
+
+- **Метки:** `db=romashka`
 
 <details>
 <summary>История изменений</summary>
 
 | Дата | Описание изменений |
 | :--- | :--- |
-| 2026-12-29 | Первичная реляционная модель данных MVP (15 таблиц, PostgreSQL 15+, Alembic) |
-| 2026-12-29 | Исправлена ссылка FK `favorites.product_id -> products.id` по итогам Review Gate |
+| 2026-12-29 | `[Разработка описания]` Первичная реляционная модель данных MVP (15 таблиц, PostgreSQL 15+, миграция `0001_initial_schema`) |
+| 2026-12-30 | `[Описание изменений]` Разделение схемы БД на общую страницу БД и 15 отдельных документов таблиц по обновлённому стандарту харнесса SDD |
 
 </details>
 
@@ -14,9 +18,7 @@
 <summary>Оглавление</summary>
 
 1. Общая информация
-2. Модель данных (ER-диаграмма и DBML)
-3. Описание таблиц
-4. Миграции и стратегия отката
+2. Модель данных
 
 </details>
 
@@ -24,50 +26,61 @@
 
 ## 1. Общая информация
 
-- **Назначение БД:** Хранение каталога, остатков, заказов, платежей/возвратов, пользователей, избранного, отзывов, жалоб, заявок на пополнение, акций, реквизитов магазина и уведомлений цветочного магазина «Ромашка».
+БД `romashka` — `[Факт]` реляционная база данных веб-сервиса цветочного магазина «Ромашка», хранящая каталог товаров и компонентов конструктора букетов, остатки, заказы, платежи/чеки/возвраты, учётные записи пользователей и сотрудников, избранное, отзывы, обращения/жалобы, заявки на пополнение, акции/новости, реквизиты магазина и внутренние уведомления.
 - **Реализуемые требования:** `FR-01`–`FR-14`, `NFR-01`, `NFR-02`, `NFR-04`, `NFR-06`.
-- **СУБД:** `PostgreSQL 15+` (локальные тесты совместимы с `SQLite` через SQLAlchemy 2.0; продакшен — управляемый `PostgreSQL` на Supabase / Neon).
-- **Список таблиц:**
-  - `1.1` `users` — учётные записи пользователей и сотрудников
-  - `1.2` `password_reset_codes` — коды симулятора восстановления пароля и счётчики попыток
-  - `1.3` `store_settings` — реквизиты, контакты и график работы магазина (singleton id=1)
-  - `1.4` `products` — объявления каталога и компоненты конструктора букетов
-  - `1.5` `favorites` — избранные товары покупателей
-  - `1.6` `orders` — заказы (гостевые и авторизованные)
-  - `1.7` `order_items` — позиции заказа (готовые товары и авторские букеты)
-  - `1.8` `order_events` — журнал переходов статусов и действий по заказу
-  - `1.9` `payments` — платежи, чеки, возвраты и удержания (без номеров карт и CVV)
-  - `1.10` `reviews` — отзывы и оценки (1 отзыв на завершённый заказ)
-  - `1.11` `complaints` — жалобы/обращения покупателей
-  - `1.12` `restock_requests` — заявки на пополнение остатков и накладные
-  - `1.13` `promos` — новости и акции магазина
-  - `1.14` `notifications` — внутренние уведомления
-  - `1.15` `notification_preferences` — настройки каналов/типов уведомлений пользователей
+- **СУБД:** `PostgreSQL 15+` *(продакшен — управляемый Supabase PostgreSQL в регионе `eu-north-1`, Transaction Pooler порт `6543`; в автотестах `pytest` совместима с `SQLite` через SQLAlchemy 2.0)*.
+- **Миграции:** `Alembic` (`backend/alembic/versions/0001_initial_schema.py`), накат `alembic upgrade head`, откат `alembic downgrade base`.
+
+Имеет следующие таблицы:
+- `1.1` [Таблица `users`](./1.1-romashka.users.md) — учётные записи покупателей и сотрудников
+- `1.2` [Таблица `password_reset_codes`](./1.2-romashka.password_reset_codes.md) — коды симулятора восстановления пароля и счётчики попыток
+- `1.3` [Таблица `store_settings`](./1.3-romashka.store_settings.md) — контакты, график работы и юридические реквизиты магазина (singleton `id = 1`)
+- `1.4` [Таблица `products`](./1.4-romashka.products.md) — объявления каталога и компоненты конструктора букетов
+- `1.5` [Таблица `favorites`](./1.5-romashka.favorites.md) — избранные товары покупателей
+- `1.6` [Таблица `orders`](./1.6-romashka.orders.md) — заказы (гостевые и авторизованные)
+- `1.7` [Таблица `order_items`](./1.7-romashka.order_items.md) — позиции заказа со снимком цен и состава авторского букета
+- `1.8` [Таблица `order_events`](./1.8-romashka.order_events.md) — аудит переходов статусов и действий по заказу
+- `1.9` [Таблица `payments`](./1.9-romashka.payments.md) — платежи, электронные чеки и возвраты (без карт и CVV)
+- `1.10` [Таблица `reviews`](./1.10-romashka.reviews.md) — отзывы и оценки по завершённым заказам
+- `1.11` [Таблица `complaints`](./1.11-romashka.complaints.md) — жалобы и обращения покупателей
+- `1.12` [Таблица `restock_requests`](./1.12-romashka.restock_requests.md) — заявки на пополнение остатков и накладные
+- `1.13` [Таблица `promos`](./1.13-romashka.promos.md) — акции и новости магазина
+- `1.14` [Таблица `notifications`](./1.14-romashka.notifications.md) — внутренние уведомления пользователей и сотрудников
+- `1.15` [Таблица `notification_preferences`](./1.15-romashka.notification_preferences.md) — персональные настройки типов уведомлений
 
 ---
 
 ## 2. Модель данных
 
+- **Ссылка на `dbdiagram.io`:** `[Нет данных]` *(модель поддерживается напрямую в DBML и Mermaid ниже)*
+- **Экспорт схемы (`ER-диаграмма`):**
+
 ```mermaid
 erDiagram
-    users ||--o{ favorites : has
-    products ||--o{ favorites : in
+    users ||--o{ password_reset_codes : resets
+    users ||--o{ products : creates
+    users ||--o{ favorites : saves
+    products ||--o{ favorites : saved_in
     users ||--o{ orders : places
     orders ||--|{ order_items : contains
     products ||--o{ order_items : referenced_by
     orders ||--|{ order_events : logs
+    users ||--o{ order_events : performs
     orders ||--o{ payments : has
     orders ||--o| reviews : receives
     users ||--o{ reviews : writes
     users ||--o{ complaints : submits
+    users ||--o{ complaints : handles
+    products ||--o{ complaints : subject_of
     products ||--o{ restock_requests : replenishes
     users ||--o{ restock_requests : requests_or_approves
+    users ||--o{ promos : publishes
     users ||--o{ notifications : receives
     users ||--o{ notification_preferences : configures
 ```
 
 <details>
-<summary>Схема (DBML)</summary>
+<summary>Схема (DBML из редактора dbdiagram.io)</summary>
 
 ```dbml
 Table users {
@@ -75,7 +88,7 @@ Table users {
   profile_number varchar(32) [unique, not null]
   email varchar(255) [unique, not null]
   password_hash varchar(255) [not null]
-  role varchar(20) [not null] // customer | florist | manager
+  role varchar(20) [not null, default: 'customer'] // customer | florist | manager
   first_name varchar(100) [not null]
   last_name varchar(100)
   phone varchar(32)
@@ -119,7 +132,7 @@ Table products {
   slug varchar(220) [unique, not null]
   description text [not null]
   product_type varchar(20) [not null] // mono | box | basket | single | wrap | accessory
-  flower_composition text [not null] // JSON array of flower tags
+  flower_composition text [not null, default: '[]']
   image_url varchar(500) [not null]
   price numeric(12,2) [not null]
   promo_price numeric(12,2)
@@ -156,7 +169,7 @@ Table orders {
   comment text
   status varchar(20) [not null, default: 'new'] // new | in_progress | ready | completed | cancelled
   payment_option varchar(20) [not null] // prepayment | full
-  payment_status varchar(24) [not null, default: 'unpaid']
+  payment_status varchar(24) [not null, default: 'unpaid'] // unpaid | prepaid | paid | refunded | partially_retained
   subtotal_amount numeric(12,2) [not null]
   delivery_fee numeric(12,2) [not null]
   total_amount numeric(12,2) [not null]
@@ -237,7 +250,7 @@ Table restock_requests {
   quantity integer [not null]
   total_cost numeric(12,2) [not null]
   comment text
-  status varchar(20) [not null] // pending | approved | needs_revision | rejected
+  status varchar(20) [not null, default: 'pending'] // pending | approved | needs_revision | rejected
   decision_comment text
   invoice_number varchar(64) [unique]
   created_at timestamptz [not null]
@@ -278,38 +291,3 @@ Table notification_preferences {
 ```
 
 </details>
-
----
-
-## 3. Описание ключевых таблиц и инвариантов
-
-### 1.1 `users`
-- **Индексы и ограничения:** `PK(id)`, `UNIQUE(email)`, `UNIQUE(profile_number)`, `CHECK(role IN ('customer', 'florist', 'manager'))`.
-- **Безопасность:** `password_hash` хранит только солёный хеш; при удалении аккаунта (БТ 3.2) `is_active = false`, `deleted_at = now()`, `email = 'deleted_' || id || '@anonymized.local'`, `first_name = 'Удалённый пользователь'`, `last_name = NULL`, `phone = NULL`.
-
-### 1.4 `products`
-- **Индексы и ограничения:** `PK(id)`, `UNIQUE(slug)`, `CHECK(stock_qty >= 0)`, `CHECK(price >= 0)`, `CHECK(promo_price IS NULL OR promo_price >= 0)`, индекс `(status, product_type, stock_qty)`.
-- **Атомарность остатков (`NFR-04`):** списание выполняется в транзакции через `UPDATE products SET stock_qty = stock_qty - :qty WHERE id = :id AND status = 'published' AND stock_qty >= :qty`; при `rowcount == 0` транзакция откатывается и API возвращает `409 Conflict` (`INSUFFICIENT_STOCK`).
-
-### 1.6 `orders` + 1.7 `order_items` + 1.8 `order_events` + 1.9 `payments`
-- **Индексы и ограничения:** `PK(id)`, `UNIQUE(order_number)`, `UNIQUE(idempotency_key)`, `CHECK(total_amount >= 0)`, `CHECK(paid_amount >= 0)`, `CHECK(refund_amount >= 0)`, `CHECK(retained_amount >= 0)`.
-- **PCI DSS (`NFR-01`):** таблица `payments` принципиально не содержит колонок номера карты, срока действия или CVV.
-- **Снимок позиций:** `order_items` фиксирует `title_snapshot`, `unit_price` и `custom_config_json` на момент заказа, чтобы последующее редактирование товара в каталоге не искажало историю заказов и финансовую отчётность.
-
-### 1.10 `reviews`
-- **Индексы и ограничения:** `PK(id)`, `UNIQUE(order_id)` (ровно один отзыв на заказ), `CHECK(rating BETWEEN 1 AND 5)`.
-
-### 1.12 `restock_requests`
-- **Индексы и ограничения:** `PK(id)`, `UNIQUE(invoice_number)`, `CHECK(quantity > 0)`, `CHECK(total_cost >= 0)`.
-
-### 1.5 `favorites` и 1.15 `notification_preferences`
-- **Индексы и ограничения:** `UNIQUE(user_id, product_id)` в `favorites`; `UNIQUE(user_id, notification_type)` в `notification_preferences`.
-
----
-
-## 4. Миграции и стратегия отката
-
-- **Инструмент миграций:** `Alembic` (`backend/alembic/versions/0001_initial_schema.py`).
-- **Накат:** `alembic upgrade head` (идемпотентно создаёт все 15 таблиц, индексы и `CHECK`-ограничения).
-- **Откат:** `alembic downgrade base` (удаляет таблицы в обратном порядке зависимостей FK).
-- **Обратная совместимость:** проект greenfield (`AS IS` БД отсутствует), начальная миграция не затрагивает существующие данные.

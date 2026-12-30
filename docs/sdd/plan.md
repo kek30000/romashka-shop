@@ -1,6 +1,6 @@
 # Технический план реализации (`plan.md`) — Цветочный магазин «Ромашка» (MVP)
 
-- **Основание:** утверждённая спецификация (`INDEX.md` + `01`–`07`, версия от `2026-12-29`) + `review.md` (`PASS`)
+- **Основание:** утверждённая спецификация (`INDEX.md` + `01`–`04`, `05-frontend/`, `06-api/`, `07-db/`, версия `v2.0` от `2026-12-30`) + `review.md` (`PASS`)
 - **Домен:** `pet-project / e-commerce (цветочный магазин «Ромашка»)`
 
 ---
@@ -8,12 +8,12 @@
 ## 1. Обзор изменений и затронутые компоненты
 
 - **Репозиторий:** `D:\pet-projects\romashka\` (монорепозиторий: `backend/`, `api/`, `frontend/`, `docs/sdd/`).
-- **БД / миграции (`07-db-schema.md`):** `PostgreSQL 15+`, ORM `SQLAlchemy 2.0`, миграции `Alembic` (`0001_initial_schema.py` — 15 таблиц + индексы + `CHECK`-ограничения), идемпотентный `seed.py` с синтетическими данными витрины и приватными учётными записями `florist` и `manager` (пароли задаются через переменные окружения с безопасными локальными значениями для dev).
-- **REST API (`06-api.md`):** `Python 3.12` + `FastAPI` + `Pydantic v2` + `openpyxl` (генерация `.xlsx`) + `PyJWT` (JWT HS256) + `hashlib.pbkdf2_hmac` (без хрупких нативных C-зависимостей на Windows/Vercel).
-- **Фронтенд (`05-frontend.md`):** `React 19 + TypeScript + Vite + Tailwind CSS + React Router + Lucide Icons` (mobile-first, адаптивная вёрстка, русский интерфейс, локальные оптимизированные изображения букетов/цветов в `frontend/public/images/`).
+- **БД / миграции (`07-db/romashka.md` и 15 документов таблиц):** `PostgreSQL 15+`, ORM `SQLAlchemy 2.0`, миграции `Alembic` (`0001_initial_schema.py` — 15 таблиц + индексы + `CHECK`-ограничения), идемпотентный `seed.py` с синтетическими данными витрины и приватными учётными записями `florist` и `manager` (пароли задаются через переменные окружения с безопасными локальными значениями для dev).
+- **REST API (`06-api/`, 56 отдельных документов методов):** `Python 3.12` + `FastAPI` + `Pydantic v2` + `openpyxl` (генерация `.xlsx`) + `PyJWT` (JWT HS256) + `hashlib.pbkdf2_hmac` (без хрупких нативных C-зависимостей на Windows/Vercel).
+- **Фронтенд (`05-frontend/`, 14 отдельных документов экранов и блоков):** `React 19 + TypeScript + Vite + Tailwind CSS + React Router + Lucide Icons` (mobile-first, адаптивная вёрстка, русский интерфейс, локальные оптимизированные WebP/JPEG/SVG изображения в `frontend/public/images/`).
 - **Деплой (бесплатный PaaS):**
-  - Единый проект на **Vercel**: `frontend/dist` раздаётся через CDN, запросы `/api/*` маршрутизируются на Python Serverless ASGI entrypoint `api/index.py`.
-  - Управляемый **PostgreSQL**: **Supabase** (проверен `HTTP 200`, бесплатный тариф) либо **Neon** (после проверки доступа в браузере).
+  - Единый проект на **Vercel Services** (регион `arn1`): `frontend/dist` раздаётся через CDN, запросы `/api/*` маршрутизируются на Python Serverless ASGI entrypoint `api/index.py`.
+  - Управляемый **PostgreSQL**: **Supabase** (`eu-north-1`, Transaction Pooler порт `6543`, `prepare_threshold=None`).
 
 ---
 

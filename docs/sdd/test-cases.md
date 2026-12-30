@@ -1,6 +1,6 @@
 # Тест-кейсы и план автотестов (`test-cases.md`) — Цветочный магазин «Ромашка» (MVP)
 
-- **Основание:** утверждённая спецификация (`02-functional.md`, `03-non-functional.md`, `04-acceptance-criteria.md`, `05`–`07`)
+- **Основание:** утверждённая спецификация (`02-functional.md`, `03-non-functional.md`, `04-acceptance-criteria.md`, `05-frontend/`, `06-api/`, `07-db/`)
 - **Стек автотестов:** Python 3.12 (`pytest` + `httpx` / FastAPI `TestClient`) + `npm run build` / TypeScript check
 - **Данные:** строго синтетические и обезличенные
 

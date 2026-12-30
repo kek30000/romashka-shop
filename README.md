@@ -33,10 +33,13 @@
 
 ## SDD-документация
 
-Вся спецификация и трассируемость (`BR-01..09 → FR-01..14 / NFR-01..06 → AC-01..18 → TC-01..20 → T-01..10`) находится в [`docs/sdd/INDEX.md`](./docs/sdd/INDEX.md):
+Вся спецификация и сквозная трассируемость (`BR-01..09 → FR-01..14 / NFR-01..06 → AC-01..18 → TC-01..20 → T-01..10`) оформлена по модульному стандарту раздельных документов и индексирована в [`docs/sdd/INDEX.md`](./docs/sdd/INDEX.md):
 
 - [`STATE.md`](./docs/sdd/STATE.md) — фаза, границы IN/OUT и зафиксированные решения
-- [`01-business.md`](./docs/sdd/01-business.md) .. [`07-db-schema.md`](./docs/sdd/07-db-schema.md) — полная спецификация и контракты
+- [`01-business.md`](./docs/sdd/01-business.md) .. [`04-acceptance-criteria.md`](./docs/sdd/04-acceptance-criteria.md) — БТ, ФТ, НФТ и критерии приёмки
+- [`05-frontend/`](./docs/sdd/05-frontend/) — 14 отдельных документов экранов, шагов и переиспользуемых блоков UI
+- [`06-api/`](./docs/sdd/06-api/) — 56 отдельных документов методов REST API с пошаговыми алгоритмами в разделе `3. Логика работы метода`
+- [`07-db/`](./docs/sdd/07-db/romashka.md) — общая страница БД `romashka` (ER + DBML) и 15 отдельных документов таблиц (`1.1`..`1.15`)
 - [`review.md`](./docs/sdd/review.md) — отчёт Review Gate (`PASS`)
 - [`plan.md`](./docs/sdd/plan.md), [`tasks.md`](./docs/sdd/tasks.md), [`test-cases.md`](./docs/sdd/test-cases.md) — план реализации, задачи и матрица тестов
 
