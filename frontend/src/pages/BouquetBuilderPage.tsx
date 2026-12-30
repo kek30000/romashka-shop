@@ -123,7 +123,7 @@ export const BouquetBuilderPage: React.FC = () => {
                       qty > 0 ? 'border-moss-700 bg-moss-50/50' : 'border-moss-900/10 bg-white'
                     }`}
                   >
-                    <img src={f.image_url} alt={f.title} className="h-16 w-16 rounded-xl object-cover" />
+                    <img src={f.image_url} alt={f.title} width={64} height={64} decoding="async" className="h-16 w-16 rounded-xl object-cover" />
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-2 text-sm font-semibold leading-snug text-moss-900">{f.title}</p>
                       <p className="text-xs font-bold text-moss-700">{formatRub(f.effective_price)} / шт.</p>
@@ -179,7 +179,7 @@ export const BouquetBuilderPage: React.FC = () => {
                     wrapId === w.id ? 'border-moss-700 bg-moss-50/60' : 'border-moss-900/10 hover:bg-cream/50'
                   }`}
                 >
-                  <img src={w.image_url} alt={w.title} className="h-12 w-12 rounded-xl object-cover" />
+                  <img src={w.image_url} alt={w.title} width={48} height={48} decoding="async" className="h-12 w-12 rounded-xl object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-semibold leading-snug text-moss-900">{w.title}</p>
                     <p className="mt-0.5 text-xs font-bold text-moss-700">+{formatRub(w.effective_price)}</p>
@@ -204,7 +204,7 @@ export const BouquetBuilderPage: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <img src={a.image_url} alt={a.title} className="h-12 w-12 rounded-xl object-cover" />
+                      <img src={a.image_url} alt={a.title} width={48} height={48} decoding="async" className="h-12 w-12 rounded-xl object-cover" />
                       <div>
                         <p className="text-xs font-semibold leading-snug text-moss-900">{a.title}</p>
                         <p className="text-xs font-bold text-moss-700">{formatRub(a.effective_price)}</p>

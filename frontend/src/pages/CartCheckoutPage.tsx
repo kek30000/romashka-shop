@@ -398,7 +398,7 @@ export const CartCheckoutPage: React.FC = () => {
         <div className="space-y-4 lg:col-span-7">
           {items.map((it) => (
             <div key={it.key} className="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
-              <img src={it.image_url} alt={it.title} className="h-20 w-20 rounded-xl object-cover" />
+              <img src={it.image_url} alt={it.title} width={80} height={80} decoding="async" className="h-20 w-20 rounded-xl object-cover" />
               <div className="min-w-0 flex-1">
                 <p className="font-display text-xl font-bold text-moss-900">{it.title}</p>
                 {it.custom_summary?.lines && (

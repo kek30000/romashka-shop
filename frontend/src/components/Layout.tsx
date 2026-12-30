@@ -42,7 +42,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <span className="font-display block text-2xl font-bold leading-none tracking-tight text-moss-900">
                 Ромашка
               </span>
-              <span className="block text-[11px] font-medium uppercase tracking-[0.16em] text-moss-700/70">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-moss-800">
                 цветочная мастерская
               </span>
             </div>
@@ -82,6 +82,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <div className="flex items-center gap-2">
             <Link
               to="/cart"
+              aria-label={totalCount > 0 ? `Корзина, товаров: ${totalCount}` : 'Корзина'}
               className="relative inline-flex items-center gap-2 rounded-full border border-moss-900/15 bg-white px-3.5 py-2 text-sm font-semibold text-moss-900 transition hover:border-moss-700/40 hover:bg-moss-50"
             >
               <ShoppingBag className="h-4 w-4 text-moss-700" />
@@ -97,6 +98,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <div className="flex items-center gap-1.5">
                 <Link
                   to="/account"
+                  aria-label={`Личный кабинет — ${user.first_name}`}
                   className="relative inline-flex items-center gap-2 rounded-full bg-moss-50 px-3.5 py-2 text-sm font-semibold text-moss-800 transition hover:bg-moss-100"
                 >
                   <UserIcon className="h-4 w-4" />
@@ -112,7 +114,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   type="button"
                   onClick={logout}
                   title="Выйти"
-                  className="rounded-full p-2 text-ink/50 transition hover:bg-blush-50 hover:text-blush-600"
+                  aria-label="Выйти из аккаунта"
+                  className="rounded-full p-2 text-ink/70 transition hover:bg-blush-50 hover:text-blush-600"
                 >
                   <LogOut className="h-4 w-4" />
                 </button>
@@ -175,7 +178,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               key={tab.to}
               to={tab.to}
               className={`flex flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-medium ${
-                active ? 'text-moss-700' : 'text-ink/55'
+                active ? 'text-moss-800' : 'text-ink/75'
               }`}
             >
               <Icon className="h-4 w-4" />

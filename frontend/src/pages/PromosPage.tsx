@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Tag } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { formatDateTime, type Promo } from '../types/api';
+import { OptimizedImage } from '../components/OptimizedImage';
 
 export const PromosPage: React.FC = () => {
   const [promos, setPromos] = useState<Promo[]>([]);
@@ -34,9 +35,12 @@ export const PromosPage: React.FC = () => {
           {promos.map((pr) => (
             <article key={pr.id} className="card flex flex-col overflow-hidden sm:flex-row">
               {pr.image_url && (
-                <img
+                <OptimizedImage
                   src={pr.image_url}
                   alt={pr.title}
+                  width={420}
+                  height={420}
+                  sizes="(max-width: 640px) 92vw, 176px"
                   className="h-48 w-full object-cover sm:h-auto sm:w-44"
                 />
               )}

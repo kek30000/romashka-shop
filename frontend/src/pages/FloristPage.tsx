@@ -438,7 +438,7 @@ export const FloristPage: React.FC = () => {
           <div className="grid gap-3 md:grid-cols-2">
             {products.map((p) => (
               <div key={p.id} className="card flex items-center gap-3 p-4">
-                <img src={p.image_url} alt={p.title} className="h-16 w-16 rounded-xl object-cover" />
+                <img src={p.image_url} alt={p.title} width={64} height={64} decoding="async" className="h-16 w-16 rounded-xl object-cover" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <p className="truncate text-sm font-bold text-moss-900">{p.title}</p>

@@ -2,8 +2,9 @@
 
 - **Домен:** `pet-project / e-commerce (цветочный магазин «Ромашка»)` *(строго изолирован от рабочих доменов `infopin-billing` и `sorm-vats`)*
 - **Источник требований:** учебные БТ цветочного магазина «Ромашка» (Confluence `pageId=58524581`, 75 страниц) + решения пользователя из discovery-интервью
-- **Текущая фаза SDD:** `Phase 4 — Implement & Verify`
-- **Последнее обновление:** `2026-12-29`
+- **Текущая фаза SDD:** `Done`
+- **Последнее обновление:** `2026-12-30`
+- **Production URL:** `https://romashka-shop.vercel.app` (Vercel Services + Supabase PostgreSQL)
 
 ## Границы задачи (Scope)
 - **IN scope (MVP / Релиз 1):**
@@ -40,11 +41,11 @@
 - `2026-12-29`: Проверка сети с хоста пользователя: `github.com`, `vercel.com`, `supabase.com` доступны (`HTTP 200`); `render.com` недоступен (таймаут); `console.neon.tech` вернул `HTTP 403` (требуется проверка в браузере перед деплоем, fallback — Supabase).
 
 ## Открытые вопросы и блокеры (`[Требует уточнения]`)
-- [ ] `Q-01`: При деплое БД проверить доступность консоли Neon в браузере или сразу использовать Supabase PostgreSQL (не блокирует разработку и локальные тесты).
+- [x] `Q-01`: Для БД в проде выбран **Supabase PostgreSQL** (Transaction pooler, порт `6543`, `prepare_threshold=None`) — развёрнуто и проверено `2026-12-30`.
 
 ## Артефакты фичи
 - `INDEX.md` + `01..07`: утверждена (`v1.0`, `2026-12-29`)
 - `review.md`: `PASS` (4 замечания `RG-01`..`RG-04` закрыты)
 - `plan.md`: готов
-- `tasks.md`: `T-01`..`T-09` выполнены (`[x]`); `T-10` — локальные проверки пройдены, ожидает деплой на Vercel + управляемый PostgreSQL
-- `test-cases.md`: `TC-01`..`TC-20` (37/37 `pytest` PASS, `vite build` PASS, локальный UI/mobile QA PASS, `sdd_lint --strict` 0 errors)
+- `tasks.md`: `T-01`..`T-10` выполнены (`[x]`)
+- `test-cases.md`: `TC-01`..`TC-20` (37/37 `pytest` PASS, `vite build` PASS, `sdd_lint --strict` 0 errors, live deploy `https://romashka-shop.vercel.app` + PageSpeed оптимизации)

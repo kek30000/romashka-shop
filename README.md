@@ -1,5 +1,7 @@
 # Цветочная мастерская «Ромашка» — Full-Stack SDD Pet Project
 
+**Живое демо (Production):** https://romashka-shop.vercel.app
+
 Полноцикловый пет-проект, созданный по методологии **Spec-Driven Development (SDD)** в роли **Product Engineer**: от анализа 75 страниц исходных бизнес-требований и Review Gate до реализации бэкенда, реляционной БД, фронтенда, автотестов `pytest` и деплоя на бесплатный PaaS.
 
 ## Ключевые возможности (MVP)

@@ -6,6 +6,7 @@ import { formatRub, PRODUCT_TYPE_LABELS, type Product } from '../types/api';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { OptimizedImage } from '../components/OptimizedImage';
 
 export const ProductDetailPage: React.FC = () => {
   const { id } = useParams();
@@ -80,10 +81,14 @@ export const ProductDetailPage: React.FC = () => {
 
       <div className="card grid gap-8 overflow-hidden p-6 md:grid-cols-12 md:p-8">
         <div className="relative overflow-hidden rounded-2xl bg-cream md:col-span-6">
-          <img
+          <OptimizedImage
             src={product.image_url}
             alt={product.title}
-            className={`aspect-square w-full object-cover ${!product.in_stock ? 'grayscale-[45%]' : ''}`}
+            width={640}
+            height={640}
+            priority
+            sizes="(max-width: 768px) 92vw, 540px"
+            className={`aspect-square w-full object-cover ${!product.in_stock ? 'opacity-75 grayscale-[50%]' : ''}`}
           />
           {!product.in_stock && (
             <div className="absolute inset-0 flex items-center justify-center bg-ink/35">

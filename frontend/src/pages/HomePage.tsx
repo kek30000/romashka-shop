@@ -4,6 +4,7 @@ import { ArrowRight, Clock, ShieldCheck, Sparkles, Star, Truck, Wand2 } from 'lu
 import { apiRequest } from '../api/client';
 import type { CatalogResponse, Product, Promo, StoreInfo } from '../types/api';
 import { ProductCard } from '../components/ProductCard';
+import { OptimizedImage } from '../components/OptimizedImage';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -86,40 +87,51 @@ export const HomePage: React.FC = () => {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            {store && (
-              <div className="flex flex-wrap items-center gap-5 pt-2 text-xs text-white/75">
-                <span className="inline-flex items-center gap-1.5">
-                  <Star className="h-4 w-4 fill-chamomile-300 text-chamomile-300" />
-                  <strong className="text-white">{store.average_rating.toFixed(1)}</strong> (
-                  {store.reviews_count}{' '}
-                  {store.reviews_count % 10 === 1 && store.reviews_count % 100 !== 11
-                    ? 'отзыв'
-                    : store.reviews_count % 10 >= 2 &&
-                        store.reviews_count % 10 <= 4 &&
-                        (store.reviews_count % 100 < 10 || store.reviews_count % 100 >= 20)
-                      ? 'отзыва'
-                      : 'отзывов'}
-                  )
-                </span>
-                <span className="inline-flex items-center gap-1.5">
+            <div className="flex min-h-[24px] flex-wrap items-center gap-5 pt-2 text-xs text-white/90">
+              {store ? (
+                <>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Star className="h-4 w-4 fill-chamomile-300 text-chamomile-300" />
+                    <strong className="text-white">{store.average_rating.toFixed(1)}</strong> (
+                    {store.reviews_count}{' '}
+                    {store.reviews_count % 10 === 1 && store.reviews_count % 100 !== 11
+                      ? 'отзыв'
+                      : store.reviews_count % 10 >= 2 &&
+                          store.reviews_count % 10 <= 4 &&
+                          (store.reviews_count % 100 < 10 || store.reviews_count % 100 >= 20)
+                        ? 'отзыва'
+                        : 'отзывов'}
+                    )
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5 text-chamomile-300" />
+                    {store.working_hours}
+                  </span>
+                </>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 text-white/75">
                   <Clock className="h-3.5 w-3.5 text-chamomile-300" />
-                  {store.working_hours}
+                  Ежедневно с 08:00 до 22:00
                 </span>
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-sm">
-              <div className="overflow-hidden rounded-3xl border-4 border-white/15 shadow-2xl">
-                <img
+              <div className="aspect-square overflow-hidden rounded-3xl border-4 border-white/15 bg-moss-900/30 shadow-2xl">
+                <OptimizedImage
                   src="/images/bouquet-chamomile.jpg"
                   alt="Фирменный букет из ромашек"
-                  className="aspect-square w-full object-cover"
+                  width={640}
+                  height={640}
+                  sizes="(max-width: 640px) 88vw, 384px"
+                  priority
+                  className="aspect-square h-full w-full object-cover"
                 />
               </div>
               <div className="absolute -bottom-4 -left-4 rounded-2xl border border-moss-900/10 bg-white px-4 py-3 text-ink shadow-soft">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-moss-700">Хит недели</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-moss-800">Хит недели</p>
                 <p className="font-display text-lg font-bold text-moss-900">Полевое утро</p>
                 <p className="text-xs font-semibold text-blush-600">2 790 ₽ вместо 3 200 ₽</p>
               </div>
@@ -154,8 +166,8 @@ export const HomePage: React.FC = () => {
                 <Icon className="h-5 w-5" />
               </span>
               <div>
-                <h3 className="font-display text-xl font-bold text-moss-900">{item.title}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-ink/70">{item.desc}</p>
+                <h2 className="font-display text-xl font-bold text-moss-900">{item.title}</h2>
+                <p className="mt-1 text-xs leading-relaxed text-ink/75">{item.desc}</p>
               </div>
             </div>
           );
