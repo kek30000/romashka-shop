@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Clock, ShieldCheck, Sparkles, Star, Truck, Wand2 } from 'lucide-react';
-import { apiRequest } from '../api/client';
-import type { CatalogResponse, Product, Promo, StoreInfo } from '../types/api';
+import { apiRequest, getStoredToken } from '../api/client';
+import type { Product, Promo, StoreInfo } from '../types/api';
 import { ProductCard } from '../components/ProductCard';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { useAuth } from '../context/AuthContext';
@@ -19,15 +19,19 @@ export const HomePage: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.all([
-      apiRequest<CatalogResponse>('/products', { params: { sort: 'promo_first' } }),
-      apiRequest<Promo[]>('/promos'),
-      apiRequest<StoreInfo>('/store'),
-    ])
-      .then(([cat, pr, st]) => {
-        setFeatured(cat.items.filter((p) => !p.is_builder_component).slice(0, 6));
-        setPromos(pr.slice(0, 3));
-        setStore(st);
+    const token = getStoredToken();
+    const fetchHome = token
+      ? apiRequest<{ featured: Product[]; promos: Promo[]; store: StoreInfo | null }>('/home')
+      : fetch('/api/v1/home', { mode: 'cors', credentials: 'omit' }).then((r) => {
+          if (!r.ok) throw new Error('home fetch failed');
+          return r.json() as Promise<{ featured: Product[]; promos: Promo[]; store: StoreInfo | null }>;
+        });
+
+    fetchHome
+      .then((data) => {
+        setFeatured(data.featured);
+        setPromos(data.promos);
+        setStore(data.store);
       })
       .catch(() => showToast('Не удалось загрузить витрину', 'error'))
       .finally(() => setLoading(false));

@@ -735,3 +735,19 @@ def test_tc_20_health_endpoint(client: TestClient):
     r = client.get("/api/v1/health")
     assert r.status_code == 200
     assert r.json()["status"] == "ok"
+
+
+def test_home_aggregated_endpoint_and_cache_headers(client: TestClient, customer_headers: dict):
+    """NFR-05: /api/v1/home collapses 3 requests into 1 and sets CDN cache only for anonymous visitors."""
+    anon = client.get("/api/v1/home")
+    assert anon.status_code == 200
+    assert "s-maxage=60" in anon.headers.get("cache-control", "")
+    body = anon.json()
+    assert len(body["featured"]) == 6
+    assert len(body["promos"]) >= 1
+    assert body["store"]["name"]
+
+    auth = client.get("/api/v1/home", headers=customer_headers)
+    assert auth.status_code == 200
+    assert "private" in auth.headers.get("cache-control", "")
+

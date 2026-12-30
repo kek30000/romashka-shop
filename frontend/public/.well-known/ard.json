@@ -1,0 +1,39 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Цветочная мастерская «Ромашка»",
+    "identifier": "romashka-shop.vercel.app"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:romashka-shop.vercel.app:docs:llms-txt",
+      "displayName": "Справочник витрины «Ромашка» (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://romashka-shop.vercel.app/llms.txt",
+      "description": "Краткое описание разделов цветочного магазина «Ромашка», конструктора букетов и публичных API.",
+      "representativeQueries": [
+        "Какие букеты и акции есть в цветочном магазине Ромашка?",
+        "Как собрать свой авторский букет и оформить доставку?"
+      ],
+      "tags": ["flowers", "catalog", "bouquet-builder"],
+      "trustManifest": {
+        "identity": "https://romashka-shop.vercel.app"
+      }
+    },
+    {
+      "identifier": "urn:air:romashka-shop.vercel.app:api:openapi",
+      "displayName": "Romashka Storefront REST API (OpenAPI)",
+      "type": "application/json",
+      "url": "https://romashka-shop.vercel.app/api/openapi.json",
+      "description": "Публичный REST API каталога букетов, конструктора композиций, акций, отзывов и заказов.",
+      "representativeQueries": [
+        "Получить каталог доступных букетов и остатки цветов",
+        "Рассчитать стоимость авторского букета через API"
+      ],
+      "tags": ["rest-api", "openapi", "fastapi"],
+      "trustManifest": {
+        "identity": "https://romashka-shop.vercel.app"
+      }
+    }
+  ]
+}

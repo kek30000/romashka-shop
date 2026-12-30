@@ -7,7 +7,7 @@ import secrets
 from decimal import Decimal
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Header, Query, status
+from fastapi import APIRouter, Depends, Header, Query, Response, status
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session, selectinload
 
@@ -51,8 +51,76 @@ def health_check(db: Session = Depends(get_db)):
     return {"status": "ok", "service": "romashka-api", "timestamp": utcnow().isoformat()}
 
 
+def _set_public_cache(response: Response, *, is_authenticated: bool) -> None:
+    if is_authenticated:
+        response.headers["Cache-Control"] = "private, no-store"
+    else:
+        response.headers["Cache-Control"] = "public, s-maxage=60, stale-while-revalidate=300"
+
+
+@router.get("/home")
+def get_home_bundle(
+    response: Response,
+    current_user: User | None = Depends(get_optional_user),
+    db: Session = Depends(get_db),
+):
+    """Single aggregated storefront payload for HomePage (reduces 3 roundtrips to 1)."""
+    _set_public_cache(response, is_authenticated=current_user is not None)
+
+    products = db.scalars(
+        select(Product).where(
+            Product.status == "published",
+            Product.is_builder_component.is_(False),
+        )
+    ).all()
+    products.sort(key=lambda p: (not p.is_promo, -ensure_utc(p.created_at).timestamp()))
+    featured = products[:6]
+
+    fav_ids: set[int] = set()
+    if current_user and featured:
+        fav_ids = set(
+            db.scalars(
+                select(Favorite.product_id).where(
+                    Favorite.user_id == current_user.id,
+                    Favorite.product_id.in_([p.id for p in featured]),
+                )
+            ).all()
+        )
+
+    promos = db.scalars(
+        select(Promo).where(Promo.status == "published").order_by(Promo.created_at.desc()).limit(3)
+    ).all()
+
+    store = db.get(StoreSettings, 1)
+    store_out = None
+    if store:
+        avg_rating, reviews_count = get_store_rating_stats(db)
+        store_out = StoreOut(
+            name=store.name,
+            legal_address=store.legal_address,
+            actual_address=store.actual_address,
+            working_hours=store.working_hours,
+            phone=store.phone,
+            inn=store.inn,
+            kpp=store.kpp,
+            okpo=store.okpo,
+            ogrn=store.ogrn,
+            bik=store.bik,
+            average_rating=avg_rating,
+            reviews_count=reviews_count,
+            updated_at=ensure_utc(store.updated_at),
+        )
+
+    return {
+        "featured": [serialize_product(p, fav_ids) for p in featured],
+        "promos": [PromoOut.model_validate(r) for r in promos],
+        "store": store_out,
+    }
+
+
 @router.get("/store", response_model=StoreOut)
-def get_store_info(db: Session = Depends(get_db)):
+def get_store_info(response: Response, db: Session = Depends(get_db)):
+    _set_public_cache(response, is_authenticated=False)
     store = db.get(StoreSettings, 1)
     if not store:
         raise api_error(status.HTTP_404_NOT_FOUND, "Информация о магазине не заполнена", "NOT_FOUND")
@@ -75,7 +143,8 @@ def get_store_info(db: Session = Depends(get_db)):
 
 
 @router.get("/promos", response_model=list[PromoOut])
-def list_public_promos(db: Session = Depends(get_db)):
+def list_public_promos(response: Response, db: Session = Depends(get_db)):
+    _set_public_cache(response, is_authenticated=False)
     rows = db.scalars(
         select(Promo).where(Promo.status == "published").order_by(Promo.created_at.desc())
     ).all()
